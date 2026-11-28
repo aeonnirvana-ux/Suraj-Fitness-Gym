@@ -1,0 +1,410 @@
+{
+  "entities": {
+    "Coach": {
+      "title": "Coach",
+      "description": "Verified gym coach account authorized to review clients and assign goals.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "name", "email", "createdAt"]
+    },
+    "CoachAllowlistEntry": {
+      "title": "CoachAllowlistEntry",
+      "description": "Head-coach-approved email hashes permitted to activate a Coach account after backend code verification.",
+      "type": "object",
+      "properties": {
+        "emailHash": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "addedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["emailHash", "email", "label", "addedByUid", "createdAt"]
+    },
+    "ClientProfile": {
+      "title": "ClientProfile",
+      "description": "Client registration details and baseline body composition metrics.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "age": {
+          "type": "number"
+        },
+        "gender": {
+          "type": "string",
+          "enum": ["male", "female", "other", "prefer_not_to_say"]
+        },
+        "heightCm": {
+          "type": "number"
+        },
+        "fitnessFocus": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "baselineWeightKg": {
+          "type": "number"
+        },
+        "baselineWaistIn": {
+          "type": "number"
+        },
+        "baselineBodyFatPct": {
+          "type": "number"
+        },
+        "baselineMuscleMassKg": {
+          "type": "number"
+        },
+        "latestWeightKg": {
+          "type": "number"
+        },
+        "latestLogDate": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "hasGoalsAssigned": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "name",
+        "email",
+        "age",
+        "gender",
+        "heightCm",
+        "fitnessFocus",
+        "baselineWeightKg",
+        "baselineWaistIn",
+        "baselineBodyFatPct",
+        "baselineMuscleMassKg",
+        "latestWeightKg",
+        "latestLogDate",
+        "hasGoalsAssigned",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ClientGoals": {
+      "title": "ClientGoals",
+      "description": "Coach-assigned personalized fitness, habit, and body composition targets.",
+      "type": "object",
+      "properties": {
+        "clientId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "proteinTargetG": {
+          "type": "number"
+        },
+        "gymTargetPerWeek": {
+          "type": "number"
+        },
+        "cardioTargetPerWeek": {
+          "type": "number"
+        },
+        "impulseTargetPerWeek": {
+          "type": "number"
+        },
+        "sleepTargetHrs": {
+          "type": "number"
+        },
+        "customHabitName": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "customHabitTargetPerWeek": {
+          "type": "number"
+        },
+        "targetWeightKg": {
+          "type": "number"
+        },
+        "targetWaistIn": {
+          "type": "number"
+        },
+        "coachNotes": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "updatedByCoachUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedByCoachName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "clientId",
+        "proteinTargetG",
+        "gymTargetPerWeek",
+        "cardioTargetPerWeek",
+        "impulseTargetPerWeek",
+        "sleepTargetHrs",
+        "customHabitName",
+        "customHabitTargetPerWeek",
+        "targetWeightKg",
+        "targetWaistIn",
+        "coachNotes",
+        "updatedByCoachUid",
+        "updatedByCoachName",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DailyLog": {
+      "title": "DailyLog",
+      "description": "Single-day habit, nutrition, sleep, and body weight entry logged by a client.",
+      "type": "object",
+      "properties": {
+        "clientId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "date": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "proteinG": {
+          "type": "number"
+        },
+        "gym": {
+          "type": "boolean"
+        },
+        "cardio": {
+          "type": "boolean"
+        },
+        "customHabit": {
+          "type": "boolean"
+        },
+        "impulseControl": {
+          "type": "boolean"
+        },
+        "sleepHrs": {
+          "type": "number"
+        },
+        "bodyWeightKg": {
+          "type": "number"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "clientId",
+        "date",
+        "proteinG",
+        "gym",
+        "cardio",
+        "customHabit",
+        "impulseControl",
+        "sleepHrs",
+        "bodyWeightKg",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BodyMeasurement": {
+      "title": "BodyMeasurement",
+      "description": "Bi-weekly anthropometric circumference and body composition check-in record.",
+      "type": "object",
+      "properties": {
+        "clientId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "date": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "checkInNumber": {
+          "type": "number"
+        },
+        "weightKg": {
+          "type": "number"
+        },
+        "bodyFatPct": {
+          "type": "number"
+        },
+        "muscleMassKg": {
+          "type": "number"
+        },
+        "bicepsIn": {
+          "type": "number"
+        },
+        "chestIn": {
+          "type": "number"
+        },
+        "shouldersIn": {
+          "type": "number"
+        },
+        "waistIn": {
+          "type": "number"
+        },
+        "hipsIn": {
+          "type": "number"
+        },
+        "thighsIn": {
+          "type": "number"
+        },
+        "neckIn": {
+          "type": "number"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "clientId",
+        "date",
+        "checkInNumber",
+        "weightKg",
+        "bodyFatPct",
+        "muscleMassKg",
+        "bicepsIn",
+        "chestIn",
+        "shouldersIn",
+        "waistIn",
+        "hipsIn",
+        "thighsIn",
+        "neckIn",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/coaches/{coachId}": {
+      "schema": { "$ref": "#/entities/Coach" },
+      "description": "Verified coach accounts granted access via Head Coach or CoachAllowlist + server-side COACH_ACCESS_CODE."
+    },
+    "/coachAllowlist/{emailHash}": {
+      "schema": { "$ref": "#/entities/CoachAllowlistEntry" },
+      "description": "Head-coach-managed allowlist of additional coach email SHA-256 hashes."
+    },
+    "/clients/{clientId}": {
+      "schema": { "$ref": "#/entities/ClientProfile" },
+      "description": "Client profiles including demographics and baseline body composition."
+    },
+    "/clients/{clientId}/goals/{goalId}": {
+      "schema": { "$ref": "#/entities/ClientGoals" },
+      "description": "Coach-assigned personalized targets; strictly read-only for clients."
+    },
+    "/clients/{clientId}/dailyLogs/{dateId}": {
+      "schema": { "$ref": "#/entities/DailyLog" },
+      "description": "Client daily habit, protein, sleep, and body weight tracking entries."
+    },
+    "/clients/{clientId}/measurements/{measurementId}": {
+      "schema": { "$ref": "#/entities/BodyMeasurement" },
+      "description": "Baseline and bi-weekly anthropometric & body composition check-ins."
+    }
+  }
+}

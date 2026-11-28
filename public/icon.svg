@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#17593B" />
+  <rect x="76" y="76" width="360" height="360" rx="76" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="10" />
+  <!-- Stylized dumbbell & progress bar -->
+  <rect x="134" y="220" width="34" height="104" rx="12" fill="#FFFFFF" />
+  <rect x="176" y="196" width="32" height="152" rx="12" fill="#FFFFFF" />
+  <rect x="208" y="256" width="96" height="32" rx="8" fill="#D5EFE0" />
+  <rect x="304" y="196" width="32" height="152" rx="12" fill="#FFFFFF" />
+  <rect x="344" y="220" width="34" height="104" rx="12" fill="#FFFFFF" />
+  <!-- Upward pulse check accent -->
+  <path d="M180 156 L236 156 L262 122 L292 168 L314 142 L346 142" fill="none" stroke="#9EE6BD" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+</svg>
